@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Register Page</h1>
+    <form action="/register" method="post" id="registerform">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br>
+        <button type="submit">Register</button>
+       <p>Already have an account? <a href="/login">Login here</a></p> 
+    </form>
+    <div id="msg" style="font-size: 20px;"></div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+const form= document.getElementById("registerform");
+const msg=document.getElementById("msg");
+form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const username= form.username.value.trim();
+    const password= form.password.value.trim();
+
+    try{
+        const response = await axios.post("/register",{
+            username,
+            password
+        });
+        msg.style.color="green";
+        msg.innerText="Registration successful! Redirecting to login...";
+        setTimeout(() => {
+            window.location.href="/login";
+        }, 2000);
+        form.reset();
+    }catch(error){
+        msg.style.color="red";
+        msg.innerText= error.response?.data?.error || "An error occurred.";
+        
+    }
+});
+</script>
+    </body>
+    </html>

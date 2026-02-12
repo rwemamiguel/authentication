@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to the Dashboard</h1>
+    <p>You have successfully logged in.</p>
+    <h2>Update User</h2>
+<h2>Update Password</h2>
+
+<form id="updatePasswordForm">
+  <label>Current Password:</label><br>
+  <input type="password" id="currentPassword" required>
+  <button type="button" onclick="togglePassword('currentPassword', this)">
+    Show
+  </button>
+  <br><br>
+
+  <label>New Password:</label><br>
+  <input type="password" id="newPassword" required>
+  <button type="button" onclick="togglePassword('newPassword', this)">
+    Show
+  </button>
+  <br><br>
+
+  <button type="submit">Update Password</button>
+</form>
+
+<p id="message"></p>
+ 
+    <div id="message"></div>
+    <script>
+  function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+      input.type = "text";
+      btn.textContent = "Hide";
+    } else {
+      input.type = "password";
+      btn.textContent = "Show";
+    }
+  }
+
+  const form = document.getElementById("updatePasswordForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const currentPassword = document.getElementById("currentPassword").value;
+    const newPassword = document.getElementById("newPassword").value;
+
+    fetch("/update-password", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ currentPassword, newPassword })
+    })
+    .then(res => res.json())
+    .then(data => {
+      message.textContent = data.message;
+      message.style.color = "green";
+      form.reset();
+    })
+    .catch(() => {
+      message.textContent = "Error updating password";
+      message.style.color = "red";
+    });
+  });
+</script>
+
+</body>
+</html>

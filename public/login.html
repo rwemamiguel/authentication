@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+   
+</div class="container">
+<h1>Login Page</h1>
+<form id="loginForm">
+  <label>Username:</label>
+  <input type="text" name="username" required />
+
+  <label>Password:</label>
+  <input type="password" name="password" required />
+
+  <button type="submit">Login</button>
+</form>
+<button><a href="/auth/google/callback">Login with Google</a></button>
+
+<div id="msg"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+  const form = document.getElementById("loginForm");
+  const msg = document.getElementById("msg");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.post("/login", {
+        username: form.username.value,
+        password: form.password.value,
+      });
+      msg.style.color = "green";
+      msg.innerText = "Login successful! Redirecting...";
+  
+      setTimeout(() => {
+        window.location.href = "/dashboard";
+      }, 1000);
+    } catch (err) {
+      msg.style.color = "red";
+      msg.innerText =
+        err.response?.data?.error || "Login failed";
+    }
+  });
+</script>
+
+</body>
+</html>
